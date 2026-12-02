@@ -47,7 +47,7 @@ Example:
 {{"route": "kb", "resolved_question": "How does gradient descent work?"}}
 """)
 
-    print("[Router]", decision.route)
+    
 
     return {
         "current_query": decision.resolved_question,
@@ -74,7 +74,7 @@ def make_retrieve_kb_node(retriever):
         query = state["current_query"]
         docs = retriever.invoke(query)
 
-        print(f"[KB Retriever] Retrieved: {len(docs)} chunks")
+        # print(f"[KB Retriever] Retrieved: {len(docs)} chunks")
 
         return {
             "kb_docs": docs
@@ -116,7 +116,7 @@ Example:
 {{"grade": "good"}}
 """)
 
-    print("[KB Grader]", grade.grade)
+    # print("[KB Grader]", grade.grade)
 
     return {"kb_grade": grade.grade}
 
@@ -204,7 +204,7 @@ Example:
 {{"grade": "good"}}
 ''')
     
-    print("[Web Grader]", grade.grade)
+    # print("[Web Grader]", grade.grade)
 
     return {"web_grade": grade.grade}
 
@@ -242,7 +242,7 @@ Question:
 {question}
 ''').content.strip()
 
-    print("[Rewriter]", rewritten)
+    # print("[Rewriter]", rewritten)
 
     return {
         "current_query": rewritten,

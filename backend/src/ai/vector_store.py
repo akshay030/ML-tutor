@@ -52,7 +52,7 @@ def get_vector_store(embeddings, file_path, load_and_split_fn):
         print("PDF already indexed. Skipping PDF loading and embedding generation.")
         return vector_store
 
-    print("New PDF detected. Loading, splitting, and generating embeddings...")
+    # print("New PDF detected. Loading, splitting, and generating embeddings...")
     chunks = load_and_split_fn()
 
     ids = [
@@ -71,5 +71,5 @@ def get_vector_store(embeddings, file_path, load_and_split_fn):
         print(f"Uploaded {min(i + batch_size, len(chunks))}/{len(chunks)} chunks")
         time.sleep(10)
 
-    print("PDF successfully indexed!")
+    # print("PDF successfully indexed!")
     return vector_store
