@@ -1,79 +1,21 @@
-
-# ==============================
-# Python Backend
-# ==============================
-
-# Virtual environments
-venv/
-.venv/
-env/
-
-# Python cache
-__pycache__/
-*.py[cod]
-*$py.class
-
-# Environment variables and secrets
+# Environment
 .env
 .env.*
 !.env.example
 
-# Logs
-*.log
-
-# Testing and coverage
-.pytest_cache/
-.coverage
-htmlcov/
-
-# IDE
-.vscode/
-.idea/
-
-# ==============================
-# React / Node Frontend
-# ==============================
-
-node_modules/
-dist/
-build/
-
-# Environment files
-frontend/.env
-frontend/.env.*
-!frontend/.env.example
-
-# Vite cache
-frontend/.vite/
-
-# ==============================
-# General
-# ==============================
-
-.DS_Store
-Thumbs.db
-*.tmp
-*.bak
-
-# ==============================
-# Local Data
-# ==============================
-
-# Ignore local datasets and downloaded documents
-backend/data/
-# Ignore all data folders
-data/
-backend/data/
-
-# Python
-venv/
+# Python cache
 __pycache__/
-*.pyc
+*.py[cod]
+*.pyo
 
-# Environment
-.env
-.env.*
+# Virtual environment
+venv/
+.venv/
 
 # React
 node_modules/
 dist/
+
+# Local data
+data/
+backend/data/
