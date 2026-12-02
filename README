@@ -1,0 +1,261 @@
+# 🧠 ML Tutor – Agentic RAG Learning Assistant
+
+ML Tutor is an AI-powered learning assistant built using **Agentic RAG (Retrieval-Augmented Generation)**. It helps users understand Machine Learning and related technical concepts by retrieving relevant information from a private knowledge base and using an intelligent decision-making workflow to generate answers.
+
+Unlike a traditional RAG pipeline, ML Tutor uses **LangGraph** to make decisions about retrieval, evaluate retrieved evidence, and determine whether additional information is required.
+
+## ✨ Features
+
+- **Agentic RAG Workflow:** Intelligent routing and decision-making using LangGraph.
+- **Knowledge Base Retrieval:** Retrieves relevant document chunks using Jina AI embeddings and Pinecone.
+- **Retrieval Grading:** Evaluates retrieved evidence before generating an answer.
+- **Web Search Fallback:** Uses web search when the private knowledge base provides insufficient information.
+- **Query Rewriting:** Rewrites queries to improve retrieval and search results.
+- **JWT Authentication:** Secure user registration and login.
+- **Conversation Management:** Create and maintain multiple conversations.
+- **Chat History:** Stores user and assistant messages in PostgreSQL.
+- **Markdown Responses:** Supports formatted text, tables, lists, and code blocks.
+
+## 🏗️ Architecture
+
+```mermaid
+flowchart TD
+    A[User Question] --> B[Router]
+    B -->|Direct| C[Direct Answer]
+    B -->|Knowledge Base| D[Retrieve KB]
+    D --> E[Grade KB Evidence]
+    E -->|Good| F[Generate KB Answer]
+    E -->|Weak| G[Web Search]
+    G --> H[Grade Web Evidence]
+    H -->|Good| I[Generate Web Answer]
+    H -->|Weak| J[Rewrite Query]
+    J --> D
+    H -->|Max Retries Reached| K[Insufficient Evidence]
+    C --> L[Final Response]
+    F --> L
+    I --> L
+    K --> L
+```
+
+## 🔄 How It Works
+
+1. The user submits a question through the React frontend.
+2. FastAPI authenticates the user and retrieves recent conversation history.
+3. LangGraph's router determines whether the question requires knowledge base retrieval or a direct response.
+4. The retriever searches the private knowledge base using semantic similarity.
+5. The KB grader evaluates the relevance of retrieved chunks.
+6. If the retrieved evidence is weak, the workflow performs web search.
+7. Web results are evaluated for relevance and sufficiency.
+8. If evidence is insufficient, the query is rewritten and the retrieval process is repeated within a predefined retry limit.
+9. The appropriate generation node produces the final answer.
+10. The assistant response is stored in PostgreSQL and returned to the frontend.
+
+## 🛠️ Tech Stack
+
+| Category | Technologies |
+|---|---|
+| Frontend | React, Vite, Tailwind CSS |
+| Backend | Python, FastAPI |
+| AI Orchestration | LangGraph, LangChain |
+| LLM | Groq |
+| Embeddings | Jina AI |
+| Vector Database | Pinecone |
+| Relational Database | PostgreSQL (Neon) |
+| Authentication | JWT, Argon2 |
+| ORM | SQLAlchemy |
+| API Communication | Axios |
+| Markdown | React Markdown, Remark GFM |
+
+## 📁 Project Structure
+
+```text
+ML-tutor/
+│
+├── backend/
+│   ├── src/
+│   │   ├── ai/
+│   │   │   ├── workflow.py
+│   │   │   ├── nodes.py
+│   │   │   ├── schemas.py
+│   │   │   └── retriever.py
+│   │   │
+│   │   ├── chat/
+│   │   │   ├── model.py
+│   │   │   ├── schema.py
+│   │   │   ├── routes.py
+│   │   │   └── controller.py
+│   │   │
+│   │   ├── user/
+│   │   │   ├── model.py
+│   │   │   ├── schema.py
+│   │   │   ├── routes.py
+│   │   │   ├── controller.py
+│   │   │   ├── security.py
+│   │   │   └── dependencies.py
+│   │   │
+│   │   ├── database.py
+│   │   └── main.py
+│   │
+│   └── requirements.txt
+│
+└── frontend/
+    ├── src/
+    │   ├── App.jsx
+    │   ├── api.js
+    │   ├── index.css
+    │   └── main.jsx
+    │
+    └── package.json
+```
+
+## ⚙️ Installation and Setup
+
+### Prerequisites
+
+- Python 3.10+
+- Node.js and npm
+- PostgreSQL database (Neon recommended)
+- Pinecone account
+- Jina AI API key
+- Groq API key
+- Web search API credentials, if required by your search implementation
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/YOUR_USERNAME/ml-tutor.git
+
+cd ml-tutor
+```
+
+### 2. Backend Setup
+
+```bash
+cd backend
+
+python -m venv venv
+```
+
+Activate virtual environment:
+
+**Windows**
+
+```bash
+venv\Scripts\activate
+```
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+### 3. Configure Environment Variables
+
+Create a `.env` file inside the backend directory.
+
+```env
+DATABASE_URL=your_neon_postgresql_url
+
+GROQ_API_KEY=your_groq_api_key
+JINA_API_KEY=your_jina_api_key
+
+PINECONE_API_KEY=your_pinecone_api_key
+
+JWT_SECRET_KEY=your_secret_key
+JWT_ALGORITHM=HS256
+ACCESS_TOKEN_EXPIRE_MINUTES=30
+```
+
+Add any additional environment variables required by your web search provider and existing application configuration.
+
+**Important:** Never commit your `.env` file or expose API keys in your repository.
+
+### 4. Run Backend
+
+From the backend directory:
+
+```bash
+python -m uvicorn src.main:app --reload
+```
+
+Backend runs at:
+
+```text
+http://127.0.0.1:8000
+```
+
+Interactive API documentation:
+
+```text
+http://127.0.0.1:8000/docs
+```
+
+### 5. Frontend Setup
+
+Open another terminal:
+
+```bash
+cd frontend
+
+npm install
+
+npm run dev
+```
+
+Frontend runs at:
+
+```text
+http://localhost:5173
+```
+
+## 🔌 API Endpoints
+
+### Authentication
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/auth/register` | Register a new user |
+| POST | `/auth/login` | Authenticate user |
+| POST | `/auth/logout` | Logout authenticated user |
+
+### Conversations
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/chat/conversations` | Create conversation |
+| GET | `/chat/conversations` | Get user's conversations |
+| GET | `/chat/conversations/{conversation_id}/messages` | Get conversation messages |
+| POST | `/chat/conversations/{conversation_id}/messages` | Send message and receive AI response |
+
+Protected endpoints require a JWT Bearer token.
+
+## 🔐 Authentication
+
+ML Tutor uses JWT-based authentication.
+
+- Users register with email and password.
+- Passwords are hashed using Argon2.
+- Successful login returns an access token.
+- Protected endpoints validate the token before processing requests.
+- Conversations and messages are associated with their respective users.
+
+## 🚀 Future Improvements
+
+- Streaming AI responses.
+- Better retrieval evaluation and ranking.
+- Advanced conversation memory.
+- Improved error handling and retry mechanisms.
+- Document upload functionality.
+- More learning resources and knowledge base collections.
+- Deployment and CI/CD automation.
+
+## 👨‍💻 Author
+
+**Akshay Kumar**
+
+Software Developer | Python | Generative AI | Agentic AI
+
+---
+
+⭐ If you find this project interesting, consider giving it a star!
