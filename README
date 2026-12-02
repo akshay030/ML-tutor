@@ -123,7 +123,7 @@ ML-tutor/
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/ml-tutor.git
+git clone https://github.com/akshay030/ml-tutor.git
 
 cd ml-tutor
 ```
