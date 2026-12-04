@@ -1,0 +1,53 @@
+[
+    {
+        "id": "mlsys-001",
+        "input": "What are the three components in the D·A·M framing of an ML system?",
+        "expected_output": "The three components are Data, Algorithm, and Machine. They must be engineered together because optimizing one component in isolation can move the bottleneck to another part of the system."
+    },
+    {
+        "id": "mlsys-002",
+        "input": "Why can predictive quality decline even when the model code and execution environment remain unchanged?",
+        "expected_output": "An ML system learns behavior from data. If the production data distribution changes or differs from the training data, predictive quality can decline even when the model code and execution environment stay unchanged."
+    },
+    {
+        "id": "mlsys-003",
+        "input": "What is the difference between Software 1.0 and Software 2.0 in the book's framing?",
+        "expected_output": "Software 1.0 relies on explicitly written instructions, while Software 2.0 learns behavior from data through training. In the Software 2.0 framing, learned model weights encode behavior shaped by the training data."
+    },
+    {
+        "id": "mlsys-004",
+        "input": "What are the six stages of the ML project lifecycle, in order?",
+        "expected_output": "The six stages are Problem Definition, Data Collection and Preparation, Model Development and Training, Evaluation and Validation, Deployment and Integration, and Monitoring and Maintenance."
+    },
+    {
+        "id": "mlsys-005",
+        "input": "Why is passing a finite test set not the same as formally verifying an ML system?",
+        "expected_output": "A finite test set covers only a sample of the possible inputs. The full input space is too large to test exhaustively, so passing tests provides statistical evidence about sampled inputs rather than a formal guarantee for every possible input."
+    },
+    {
+        "id": "mlsys-006",
+        "input": "Why does the book say that data defects can become defects in ML system behavior?",
+        "expected_output": "Because an ML model learns behavior from its training data, issues such as missing information, incorrect labels, or inconsistent feature processing can be learned by the model and appear as faulty predictions, even when no specific line of program code is defective."
+    },
+    {
+        "id": "mlsys-007",
+        "input": "What are the four parts of the book, and what does each part focus on?",
+        "expected_output": "The four parts are Foundations of ML Systems, Development and Training, Optimization and Acceleration, and Deployment and Operations. They progress from understanding system constraints and inputs, to constructing and training models, improving computational efficiency, and operating systems in production."
+    },
+    {
+        "id": "mlsys-008",
+        "input": "Why does high accuracy on a curated benchmark dataset not necessarily prove that a model is ready for production?",
+        "expected_output": "A benchmark measures performance on a specified dataset and evaluation protocol. Production systems may face different data distributions, uncurated edge cases, changing user behavior, resource limits, and latency requirements. Production readiness therefore requires evaluation under representative operating conditions and ongoing monitoring."
+    },
+    {
+        "id": "mlsys-009",
+        "input": "What is the verification gap in machine learning systems?",
+        "expected_output": "The verification gap is the difference between passing a finite set of tests and proving correct behavior across the full input space. Since exhaustive testing is impractical, predeployment evaluation provides statistical evidence, and production monitoring must continue gathering evidence as conditions change."
+    },
+    {
+        "id": "mlsys-010",
+        "input": "Why can optimizing one component of an ML system fail to improve the end-to-end system by the same amount?",
+        "expected_output": "An ML system is made of coupled components. Improving one component can expose or shift the bottleneck to another component, while unchanged stages continue contributing to total execution time. Therefore, improvements must be evaluated across the complete system."
+    }
+]
+

@@ -7,14 +7,26 @@ Unlike a traditional RAG pipeline, ML Tutor uses **LangGraph** to make decisions
 ## ✨ Features
 
 - **Agentic RAG Workflow:** Intelligent routing and decision-making using LangGraph.
-- **Knowledge Base Retrieval:** Retrieves relevant document chunks using Jina AI embeddings and Pinecone.
+- **Hybrid Knowledge Retrieval:** Combines Jina AI dense embeddings with BM25 sparse vectors in Pinecone.
+- **Two-Stage Retrieval:** Retrieves 10 candidate chunks, then reranks them with Jina AI to return the best 4.
+- **Reranking:** Uses Jina's reranker to improve the relevance of the evidence sent to the answer generator.
 - **Retrieval Grading:** Evaluates retrieved evidence before generating an answer.
 - **Web Search Fallback:** Uses web search when the private knowledge base provides insufficient information.
 - **Query Rewriting:** Rewrites queries to improve retrieval and search results.
+- **Evaluation Suite:** Includes an ML knowledge-base dataset, DeepEval metrics, and JSON reports.
 - **JWT Authentication:** Secure user registration and login.
 - **Conversation Management:** Create and maintain multiple conversations.
 - **Chat History:** Stores user and assistant messages in PostgreSQL.
 - **Markdown Responses:** Supports formatted text, tables, lists, and code blocks.
+
+## 🆕 Latest Updates
+
+- Added a hybrid Pinecone index that searches with both semantic vectors and BM25 sparse vectors.
+- Added deterministic PDF indexing by file hash, allowing the knowledge base to be reused without repeated uploads.
+- Added a local BM25 encoder at `backend/data/bm25_encoder.json` for hybrid query encoding.
+- Added Jina reranking after hybrid retrieval. The workflow retrieves 10 candidates and reranks them to the top 4 chunks.
+- Added a dedicated evaluation dataset and report under `backend/evaluation/`.
+- Updated the backend to initialize the complete LangGraph workflow during application startup.
 
 ## 🏗️ Architecture
 
@@ -42,13 +54,14 @@ flowchart TD
 1. The user submits a question through the React frontend.
 2. FastAPI authenticates the user and retrieves recent conversation history.
 3. LangGraph's router determines whether the question requires knowledge base retrieval or a direct response.
-4. The retriever searches the private knowledge base using semantic similarity.
-5. The KB grader evaluates the relevance of retrieved chunks.
-6. If the retrieved evidence is weak, the workflow performs web search.
-7. Web results are evaluated for relevance and sufficiency.
-8. If evidence is insufficient, the query is rewritten and the retrieval process is repeated within a predefined retry limit.
-9. The appropriate generation node produces the final answer.
-10. The assistant response is stored in PostgreSQL and returned to the frontend.
+4. The retriever performs hybrid search across the private knowledge base using Jina dense vectors and BM25 sparse vectors.
+5. The top 10 candidates are reranked with Jina AI, and the best 4 chunks are passed to the workflow.
+6. The KB grader evaluates the relevance of the reranked evidence.
+7. If the retrieved evidence is weak, the workflow performs web search.
+8. Web results are evaluated for relevance and sufficiency.
+9. If evidence is insufficient, the query is rewritten and the retrieval process is repeated within a predefined retry limit.
+10. The appropriate generation node produces the final answer.
+11. The assistant response is stored in PostgreSQL and returned to the frontend.
 
 ## 🛠️ Tech Stack
 
@@ -59,10 +72,12 @@ flowchart TD
 | AI Orchestration | LangGraph, LangChain |
 | LLM | Groq |
 | Embeddings | Jina AI |
+| Retrieval | Pinecone hybrid search, BM25, Jina reranking |
 | Vector Database | Pinecone |
 | Relational Database | PostgreSQL (Neon) |
 | Authentication | JWT, Argon2 |
 | ORM | SQLAlchemy |
+| Evaluation | DeepEval |
 | API Communication | Axios |
 | Markdown | React Markdown, Remark GFM |
 
@@ -95,6 +110,17 @@ ML-tutor/
 │   │   │
 │   │   ├── database.py
 │   │   └── main.py
+│   │
+│   ├── data/
+│   │   ├── ml-book.pdf
+│   │   └── bm25_encoder.json
+│   │
+│   ├── evaluation/
+│   │   ├── datasets/
+│   │   ├── reports/
+│   │   ├── evaluator.py
+│   │   ├── metrics.py
+│   │   └── groq_judge.py
 │   │
 │   └── requirements.txt
 │
@@ -190,6 +216,18 @@ Interactive API documentation:
 ```text
 http://127.0.0.1:8000/docs
 ```
+
+### Evaluation
+
+Run the evaluation module from the `backend` directory:
+
+```bash
+python -m evaluation.evaluator
+```
+
+The evaluator reads test cases from `backend/evaluation/datasets/dataset.json`, retrieves context from the configured knowledge base, generates answers with Groq, runs the configured DeepEval metrics, and writes the result to `backend/evaluation/reports/evaluation_report.json`.
+
+Ensure `JINA_API_KEY`, `PINECONE_API_KEY`, and `GROQ_API_KEY` are configured before running live evaluation.
 
 ### 5. Frontend Setup
 

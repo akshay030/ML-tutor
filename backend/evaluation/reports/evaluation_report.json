@@ -1,0 +1,140 @@
+{
+    "evaluated_at": "2026-12-04T17:18:31.437294+00:00",
+    "total_test_cases": 10,
+    "passed": 0,
+    "failed": 10,
+    "results": [
+        {
+            "id": "mlsys-001",
+            "input": "What are the three components in the D·A·M framing of an ML system?",
+            "expected_output": "The three components are Data, Algorithm, and Machine. They must be engineered together because optimizing one component in isolation can move the bottleneck to another part of the system.",
+            "actual_output": "The three components in the D·A·M framing of an ML system are **Data, Algorithm, and Machine**.  \n*Answer based on the private knowledge base.*",
+            "retrieved_chunks": 4,
+            "metrics": [
+                {
+                    "metric": "ContextualPrecisionMetric",
+                    "score": 1.0,
+                    "threshold": 0.6,
+                    "success": true,
+                    "reason": "The score is 1.00 because every node in the retrieval contexts is relevant and appears before any irrelevant nodes. For example, node 1 states \"The text states that in D·A·M terms, the ML lifecycle is where data, algorithm, and machine are co‑designed over time...\", node 2 says \"It explicitly names Data, Algorithm, and Machine as the three diagnostic axes...\", node 3 explains \"Definition 1.2 explains that Data determines the examples...\", and node 4 notes \"It says that optimizing one component in isolation moves the bottleneck...\". With all relevant nodes ranked first, the contextual precision reaches its maximum.",
+                    "error": null
+                },
+                {
+                    "metric": "ContextualRecallMetric",
+                    "score": null,
+                    "threshold": 0.6,
+                    "success": false,
+                    "reason": null,
+                    "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01ke78v82zf3fvxd2cb0jh6gvv` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198961, Requested 1330. Please try again in 2m5.711999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+                },
+                {
+                    "metric": "FaithfulnessMetric",
+                    "score": null,
+                    "threshold": 0.6,
+                    "success": false,
+                    "reason": null,
+                    "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01ke78v82zf3fvxd2cb0jh6gvv` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198961, Requested 1221. Please try again in 1m18.624s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+                },
+                {
+                    "metric": "AnswerRelevancyMetric",
+                    "score": null,
+                    "threshold": 0.6,
+                    "success": false,
+                    "reason": null,
+                    "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01ke78v82zf3fvxd2cb0jh6gvv` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199734, Requested 652. Please try again in 2m46.752s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+                }
+            ],
+            "overall_pass": false
+        },
+        {
+            "id": "mlsys-002",
+            "input": "Why can predictive quality decline even when the model code and execution environment remain unchanged?",
+            "expected_output": "An ML system learns behavior from data. If the production data distribution changes or differs from the training data, predictive quality can decline even when the model code and execution environment stay unchanged.",
+            "actual_output": null,
+            "retrieved_chunks": 0,
+            "metrics": [],
+            "overall_pass": false,
+            "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01ke78v82zf3fvxd2cb0jh6gvv` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199730, Requested 1218. Please try again in 6m49.536s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+        },
+        {
+            "id": "mlsys-003",
+            "input": "What is the difference between Software 1.0 and Software 2.0 in the book's framing?",
+            "expected_output": "Software 1.0 relies on explicitly written instructions, while Software 2.0 learns behavior from data through training. In the Software 2.0 framing, learned model weights encode behavior shaped by the training data.",
+            "actual_output": null,
+            "retrieved_chunks": 0,
+            "metrics": [],
+            "overall_pass": false,
+            "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01ke78v82zf3fvxd2cb0jh6gvv` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199726, Requested 1231. Please try again in 6m53.424s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+        },
+        {
+            "id": "mlsys-004",
+            "input": "What are the six stages of the ML project lifecycle, in order?",
+            "expected_output": "The six stages are Problem Definition, Data Collection and Preparation, Model Development and Training, Evaluation and Validation, Deployment and Integration, and Monitoring and Maintenance.",
+            "actual_output": null,
+            "retrieved_chunks": 0,
+            "metrics": [],
+            "overall_pass": false,
+            "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01ke78v82zf3fvxd2cb0jh6gvv` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199723, Requested 1829. Please try again in 11m10.464s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+        },
+        {
+            "id": "mlsys-005",
+            "input": "Why is passing a finite test set not the same as formally verifying an ML system?",
+            "expected_output": "A finite test set covers only a sample of the possible inputs. The full input space is too large to test exhaustively, so passing tests provides statistical evidence about sampled inputs rather than a formal guarantee for every possible input.",
+            "actual_output": null,
+            "retrieved_chunks": 0,
+            "metrics": [],
+            "overall_pass": false,
+            "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01ke78v82zf3fvxd2cb0jh6gvv` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199719, Requested 1763. Please try again in 10m40.224s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+        },
+        {
+            "id": "mlsys-006",
+            "input": "Why does the book say that data defects can become defects in ML system behavior?",
+            "expected_output": "Because an ML model learns behavior from its training data, issues such as missing information, incorrect labels, or inconsistent feature processing can be learned by the model and appear as faulty predictions, even when no specific line of program code is defective.",
+            "actual_output": null,
+            "retrieved_chunks": 0,
+            "metrics": [],
+            "overall_pass": false,
+            "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01ke78v82zf3fvxd2cb0jh6gvv` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199715, Requested 1305. Please try again in 7m20.64s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+        },
+        {
+            "id": "mlsys-007",
+            "input": "What are the four parts of the book, and what does each part focus on?",
+            "expected_output": "The four parts are Foundations of ML Systems, Development and Training, Optimization and Acceleration, and Deployment and Operations. They progress from understanding system constraints and inputs, to constructing and training models, improving computational efficiency, and operating systems in production.",
+            "actual_output": null,
+            "retrieved_chunks": 0,
+            "metrics": [],
+            "overall_pass": false,
+            "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01ke78v82zf3fvxd2cb0jh6gvv` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199712, Requested 1772. Please try again in 10m41.088s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+        },
+        {
+            "id": "mlsys-008",
+            "input": "Why does high accuracy on a curated benchmark dataset not necessarily prove that a model is ready for production?",
+            "expected_output": "A benchmark measures performance on a specified dataset and evaluation protocol. Production systems may face different data distributions, uncurated edge cases, changing user behavior, resource limits, and latency requirements. Production readiness therefore requires evaluation under representative operating conditions and ongoing monitoring.",
+            "actual_output": null,
+            "retrieved_chunks": 0,
+            "metrics": [],
+            "overall_pass": false,
+            "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01ke78v82zf3fvxd2cb0jh6gvv` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199708, Requested 1640. Please try again in 9m42.336s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+        },
+        {
+            "id": "mlsys-009",
+            "input": "What is the verification gap in machine learning systems?",
+            "expected_output": "The verification gap is the difference between passing a finite set of tests and proving correct behavior across the full input space. Since exhaustive testing is impractical, predeployment evaluation provides statistical evidence, and production monitoring must continue gathering evidence as conditions change.",
+            "actual_output": null,
+            "retrieved_chunks": 0,
+            "metrics": [],
+            "overall_pass": false,
+            "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01ke78v82zf3fvxd2cb0jh6gvv` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199703, Requested 1367. Please try again in 7m42.239999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+        },
+        {
+            "id": "mlsys-010",
+            "input": "Why can optimizing one component of an ML system fail to improve the end-to-end system by the same amount?",
+            "expected_output": "An ML system is made of coupled components. Improving one component can expose or shift the bottleneck to another component, while unchanged stages continue contributing to total execution time. Therefore, improvements must be evaluated across the complete system.",
+            "actual_output": null,
+            "retrieved_chunks": 0,
+            "metrics": [],
+            "overall_pass": false,
+            "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01ke78v82zf3fvxd2cb0jh6gvv` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199699, Requested 1371. Please try again in 7m42.239999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+        }
+    ]
+}
